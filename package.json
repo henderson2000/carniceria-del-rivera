@@ -3,12 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Tienda online de Del Rivera · Carnicería & Pollería (Córdoba)",
+  "description": "Tienda online de Del Rivera \u00b7 Carnicer\u00eda & Poller\u00eda (C\u00f3rdoba)",
   "scripts": {
     "dev": "node dev-server.js"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "zod": "^4.6.7",
+    "cross-spawn": "^7.0.7"
+  }
 }
