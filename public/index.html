@@ -149,6 +149,8 @@
   .prod .fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .prod .precio{font-weight:700;font-size:1.1rem}
   .prod .precio small{font-weight:500;color:var(--gris);font-size:.8rem}
+  .prod .precio-kg{display:block;font-family:inherit;font-size:.72rem;font-weight:500;color:var(--gris);margin-top:2px;letter-spacing:0}
+  .m-aviso{font-size:.82rem;color:var(--gris);line-height:1.4;margin:-14px 0 18px}
   .elegir{border:1px solid var(--vino);color:var(--vino);background:transparent;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s}
   .elegir:hover{background:var(--vino);color:#fff}
   .en-carrito{background:var(--vino);color:#fff}
@@ -271,7 +273,7 @@
   .wa.off{opacity:.45}
   .aviso{font-size:.76rem;color:var(--gris);text-align:center;margin-top:10px}
 
-  .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);background:var(--tinta);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.92rem;opacity:0;transition:.25s;z-index:70;pointer-events:none;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);background:var(--tinta);color:#fff;padding:11px 20px;border-radius:20px;font-weight:600;font-size:.92rem;line-height:1.3;opacity:0;transition:.25s;z-index:70;pointer-events:none;width:max-content;max-width:calc(100vw - 24px);text-align:center}
   .toast.ver{opacity:1;transform:translate(-50%,0)}
   .toast.con-accion{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;max-width:calc(100vw - 24px)}
   .toast.con-accion.ver{pointer-events:auto}
@@ -337,13 +339,25 @@
   .adm-prod.agotado{background:#f4f1ec}
   .adm-prod.agotado .adm-fila img{filter:grayscale(1);opacity:.6}
   .adm-fila{display:flex;align-items:center;gap:10px;padding:8px 10px}
+  .adm-asa{flex:none;width:30px;height:40px;margin:-4px -4px -4px -6px;border:0;background:none;color:#a39b8f;font-size:1.25rem;line-height:1;cursor:grab;touch-action:none;border-radius:8px;display:grid;place-items:center}
+  .adm-asa:hover,.adm-asa:focus-visible{background:#f3eee6;color:var(--tinta)}
+  .adm-prod.arrastrando{position:fixed;z-index:150;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.22);transform:scale(1.02);pointer-events:none;background:#fff}
+  .adm-prod.arrastrando .adm-asa{cursor:grabbing}
+  .adm-hueco{border:2px dashed #d8cfc2;border-radius:14px;background:#faf7f2;margin-bottom:8px}
+  body.ordenando{-webkit-user-select:none;user-select:none;cursor:grabbing}
+  .adm-venta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+  .venta-op{border:1.5px solid #e3ded5;background:#fff;border-radius:999px;padding:10px 8px;font:inherit;font-weight:600;font-size:.92rem;color:var(--tinta);cursor:pointer}
+  .venta-op.on{border-color:var(--vino);background:var(--vino);color:#fff}
+  .adm-gramos{display:flex;align-items:center;gap:8px}.adm-gramos .adm-in{max-width:140px;margin:0}.adm-gramos span{color:var(--gris);font-weight:600}
+  .adm-calc{margin-top:6px}
+  .adm-xu{display:block;font-style:normal;font-size:.74rem;font-weight:600;color:var(--gris);line-height:1.2;margin-top:1px}
   .adm-fila img,.adm-sinfoto{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#e9e2d6}
   .adm-nom{flex:1;min-width:0}
   .adm-nom b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .adm-nom span{font-size:.75rem;color:var(--verde);font-weight:600}
   .agotado .adm-nom span{color:#b3201f}
   .adm-precio{display:flex;align-items:center;gap:2px;border:1px solid var(--linea);border-radius:8px;padding:0 6px;font-weight:600;color:var(--gris);font-size:.85rem}
-  .adm-precio input{width:72px;border:none;padding:8px 2px;font:inherit;font-weight:700;color:var(--tinta);background:transparent;outline:none}
+  .adm-precio input{width:7ch;border:none;padding:8px 2px;font:inherit;font-weight:700;color:var(--tinta);background:transparent;outline:none}
   .switch{position:relative;width:44px;height:26px;flex-shrink:0;cursor:pointer}
   .switch input{position:absolute;opacity:0;width:0;height:0}
   .switch span{position:absolute;inset:0;background:#cfc9bf;border-radius:999px;transition:.2s}
@@ -390,7 +404,7 @@
     .adm-mas{width:30px;height:30px}
     .adm-pie-in{padding-top:10px;padding-bottom:10px;gap:6px}.adm-pie .btn{padding:13px}
   }
-  @media(max-width:560px){.adm-pie .btn{min-width:0;flex:1}.adm-pie-in{flex-direction:column;align-items:stretch}.adm-marca h1{font-size:1.25rem}.adm-precio input{width:58px}.adm-fila{gap:8px}.adm-dos{grid-template-columns:1fr}}
+  @media(max-width:560px){.adm-pie .btn{min-width:0;flex:1}.adm-pie-in{flex-direction:column;align-items:stretch}.adm-marca h1{font-size:1.25rem}.adm-precio input{width:6.4ch}.adm-precio{padding:0 4px}.adm-fila{gap:8px}.adm-dos{grid-template-columns:1fr}}
 
   /* ===== Celular ===== */
   @media(max-width:600px){
@@ -734,6 +748,7 @@
       <div class="m-lab">Cantidad / peso <strong id="mPeso"></strong></div>
       <div class="pesos" id="pesos"></div>
       <input type="range" class="slider" id="slider" min="250" max="5000" step="250" aria-label="Peso en gramos">
+      <p class="m-aviso" id="mAviso"></p>
       <div id="prepBox">
         <div class="m-lab">¿Cómo lo preparamos?</div>
         <div class="chips" id="chips"></div>
@@ -926,6 +941,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const fmt = n => "$ " + Math.round(n).toLocaleString("es-AR");
 const pesoTxt = g => g >= 1000 ? (g/1000).toLocaleString("es-AR") + " kg" : g + " g";
 const kgTxt = g => (g/1000).toLocaleString("es-AR") + " kg";
+// Productos por unidad (ej. salames): se piden unidades y el precio se estima con el peso aproximado de cada una
+const porUnidad = p => !!p && p.venta === "unidad" && p.gUnidad > 0;
+const precioUnidad = p => p.precio * p.gUnidad / 1000;
+const uTxt = u => u + (u === 1 ? " unidad" : " unidades");
 const prod = id => TIENDA.productos.find(p => p.id === id);
 const esUrlFoto = f => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/[\w\-./%]+$/i.test(f) || /^\/_local\/[\w\-.]+$/.test(f);
 const fotoUrl = p => !p || !p.foto ? "" : esUrlFoto(p.foto) ? p.foto : `products/${p.foto}.webp`;
@@ -962,7 +981,8 @@ function sanear(d){
   const productos = d.productos.filter(p => p && p.id && p.nombre).map(p => ({
     id:String(p.id), cat: ids.has(p.cat) ? p.cat : categorias[0].id, nombre:String(p.nombre), desc:String(p.desc ?? ""),
     precio: Math.max(0, Number(p.precio) || 0), foto: typeof p.foto === "string" && (/^[a-f0-9]{12}$/.test(p.foto) || esUrlFoto(p.foto)) ? p.foto : "",
-    preps: Array.isArray(p.preps) ? p.preps.map(String).filter(Boolean) : [], stock: p.stock !== false }));
+    preps: Array.isArray(p.preps) ? p.preps.map(String).filter(Boolean) : [], stock: p.stock !== false,
+    ...(p.venta === "unidad" ? {venta:"unidad", gUnidad: Math.min(20000, Math.max(1, Math.round(Number(p.gUnidad) || 300)))} : {}) }));
   const slides = (d.portada && Array.isArray(d.portada.slides) ? d.portada.slides : []).slice(0, 8)
     .filter(x => x && x.id && typeof x.url === "string" && (esUrlFoto(x.url) || /^products\/[a-f0-9]{12}\.webp$/.test(x.url)))
     .map(x => ({id:String(x.id), tipo: x.tipo === "video" ? "video" : "imagen", url:x.url, kicker:String(x.kicker ?? ""), titulo:String(x.titulo ?? ""),
@@ -977,6 +997,8 @@ let filtro = "todos";
 try{ carrito = JSON.parse(localStorage.getItem("delrivera_pedido_v3")) || {}; }catch(e){ carrito = {}; }
 function guardar(){ try{ localStorage.setItem("delrivera_pedido_v3", JSON.stringify(carrito)); }catch(e){} }
 const gramosDe = id => Object.values(carrito).filter(x=>x.id===id).reduce((a,x)=>a+x.g,0);
+const unidadesDe = id => Object.values(carrito).filter(x=>x.id===id).reduce((a,x)=>a+(x.u||0),0);
+const cantTxt = it => porUnidad(prod(it.id)) ? `${it.u} u.` : pesoTxt(it.g);
 
 function pintarFiltros(){
   const ops = [["todos","Todos"], ...Object.entries(CATS).filter(([k]) => TIENDA.productos.some(p => p.cat===k))];
@@ -988,28 +1010,28 @@ $("filtros").addEventListener("click", e => { const b = e.target.closest(".filtr
 function pintarGrilla(){
   $("grilla").innerHTML = TIENDA.productos.map(p=>{
     if(filtro!=="todos" && p.cat!==filtro) return "";
-    const g = gramosDe(p.id), url = fotoUrl(p);
+    const uni = porUnidad(p), g = uni ? unidadesDe(p.id) : gramosDe(p.id), url = fotoUrl(p);
     const foto = url ? `<img src="${url}" alt="${esc(p.nombre)}" loading="lazy">` : `<div class="sin-foto">${esc(CATS[p.cat])}</div>`;
     const boton = !p.stock ? `<button class="elegir" disabled>Sin stock</button>`
-      : `<button class="elegir ${g?'en-carrito':''}" data-id="${esc(p.id)}">${g ? "✓ "+pesoTxt(g) : "Elegir peso"}</button>`;
+      : `<button class="elegir ${g?'en-carrito':''}" data-id="${esc(p.id)}">${g ? "✓ " + (uni ? g + " u." : pesoTxt(g)) : uni ? "Elegir cantidad" : "Elegir peso"}</button>`;
     return `<article class="prod ${p.stock?'':'agotado'}">
       <div class="foto">${foto}<span class="cat">${esc(CATS[p.cat])}</span>${p.stock?'':'<span class="sello-stock">Sin stock</span>'}</div>
       <div class="info">
         <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
-        <div class="fila"><div class="precio">${fmt(p.precio)} <small>/ kg</small></div>${boton}</div>
+        <div class="fila"><div class="precio">${uni ? `${fmt(precioUnidad(p))} <small>c/u aprox.</small><span class="precio-kg">≈ ${pesoTxt(p.gUnidad)} c/u · ${fmt(p.precio)} / kg</span>` : `${fmt(p.precio)} <small>/ kg</small>`}</div>${boton}</div>
       </div></article>`;
   }).join("");
 }
 $("grilla").addEventListener("click", e => { const b = e.target.closest(".elegir[data-id]"); if(b) abrirModal(b.dataset.id); });
 
 // ===== Modal de corte =====
-let mId = null, mGramos = 1000, mPrep = "";
+let mId = null, mGramos = 1000, mCant = 1, mPrep = "";
 function abrirModal(id){
   const p = prod(id); if(!p || !p.stock) return;
-  mId = id; mGramos = 1000; mPrep = p.preps.length ? p.preps[0] : "";
+  mId = id; mGramos = 1000; mCant = 1; mPrep = p.preps.length ? p.preps[0] : "";
   const foto = $("mFoto"); if(fotoUrl(p)) foto.src = fotoUrl(p); else foto.removeAttribute("src"); foto.alt = p.nombre; foto.style.display = fotoUrl(p) ? "" : "none";
   $("mNom").textContent = p.nombre;
-  $("mPk").textContent = fmt(p.precio) + " / kg";
+  $("mPk").textContent = porUnidad(p) ? `${fmt(precioUnidad(p))} c/u aprox.` : fmt(p.precio) + " / kg";
   $("mDesc").textContent = p.desc;
   $("mNota").value = "";
   $("prepBox").style.display = p.preps.length ? "" : "none";
@@ -1018,26 +1040,41 @@ function abrirModal(id){
 }
 function pintarModal(){
   const p = prod(mId); if(!p) return;
-  $("pesos").innerHTML = [500,1000,1500,2000].map(g =>
-    `<button class="peso ${g===mGramos?'on':''}" data-g="${g}">${kgTxt(g)}</button>`).join("");
-  const sl = $("slider"); sl.value = mGramos;
-  sl.style.setProperty("--pct", ((mGramos-250)/(5000-250)*100) + "%");
-  $("mPeso").textContent = kgTxt(mGramos);
+  const sl = $("slider"), uni = porUnidad(p);
+  if(uni){
+    $("pesos").innerHTML = [1,2,3,4].map(u =>
+      `<button class="peso ${u===mCant?'on':''}" data-u="${u}">${u} u.</button>`).join("");
+    sl.min = 1; sl.max = 12; sl.step = 1; sl.value = mCant; sl.setAttribute("aria-label", "Cantidad de unidades");
+    sl.style.setProperty("--pct", ((mCant-1)/(12-1)*100) + "%");
+    $("mPeso").textContent = uTxt(mCant);
+    $("mAviso").textContent = `Cada unidad pesa ≈ ${pesoTxt(p.gUnidad)} (${fmt(p.precio)} / kg). Total ≈ ${pesoTxt(mCant*p.gUnidad)}: el precio final depende del peso real.`;
+  } else {
+    $("pesos").innerHTML = [500,1000,1500,2000].map(g =>
+      `<button class="peso ${g===mGramos?'on':''}" data-g="${g}">${kgTxt(g)}</button>`).join("");
+    sl.min = 250; sl.max = 5000; sl.step = 250; sl.value = mGramos; sl.setAttribute("aria-label", "Peso en gramos");
+    sl.style.setProperty("--pct", ((mGramos-250)/(5000-250)*100) + "%");
+    $("mPeso").textContent = kgTxt(mGramos);
+    $("mAviso").textContent = "";
+  }
+  $("mAviso").style.display = uni ? "" : "none";
   $("chips").innerHTML = p.preps.map((o,n) => `<button class="chip ${o===mPrep?'on':''}" data-n="${n}">${esc(o)}</button>`).join("");
-  $("mSub").textContent = fmt(p.precio*mGramos/1000);
+  $("mSub").textContent = fmt(uni ? precioUnidad(p)*mCant : p.precio*mGramos/1000);
 }
-$("pesos").addEventListener("click", e => { const b = e.target.closest(".peso"); if(b){ mGramos = +b.dataset.g; pintarModal(); } });
+$("pesos").addEventListener("click", e => { const b = e.target.closest(".peso"); if(!b) return; if(b.dataset.u) mCant = +b.dataset.u; else mGramos = +b.dataset.g; pintarModal(); });
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ mPrep = prod(mId).preps[+b.dataset.n]; pintarModal(); } });
-$("slider").addEventListener("input", e => { mGramos = +e.target.value; pintarModal(); });
+$("slider").addEventListener("input", e => { if(porUnidad(prod(mId))) mCant = +e.target.value; else mGramos = +e.target.value; pintarModal(); });
 function cerrarModal(){ if(!$("velo").classList.contains("ver")) return; $("velo").classList.remove("ver"); desbloquearScroll(); }
 function confirmar(){
   const p = prod(mId); if(!p || !p.stock){ cerrarModal(); return; }
   const nota = $("mNota").value.trim();
   const clave = mId + "|" + mPrep;
-  if(carrito[clave]){ carrito[clave].g += mGramos; if(nota) carrito[clave].nota = nota; }
+  if(porUnidad(p)){
+    const it = carrito[clave] || (carrito[clave] = {id:mId, u:0, g:0, prep:mPrep, nota});
+    it.u = (it.u || 0) + mCant; it.g = it.u * p.gUnidad; if(nota) it.nota = nota;
+  } else if(carrito[clave]){ carrito[clave].g += mGramos; if(nota) carrito[clave].nota = nota; }
   else carrito[clave] = {id:mId, g:mGramos, prep:mPrep, nota};
   cerrarModal(); actualizar(); marcarFab();
-  toast(`${p.nombre} · ${pesoTxt(mGramos)} agregado`);
+  toast(`${p.nombre} · ${porUnidad(p) ? mCant + " u." : pesoTxt(mGramos)} agregado`);
 }
 
 // ===== Carrito =====
@@ -1048,23 +1085,27 @@ $("lineas").addEventListener("click", e => {
     const n = prod(it.id), copia = {...it};
     delete carrito[k]; actualizar();
     toast(`Quitaste ${n ? n.nombre : "el producto"}`, {label:"Deshacer", fn: () => {
-      if(carrito[k]) carrito[k].g += copia.g; else carrito[k] = copia;   // si mientras tanto lo volvió a agregar, se suman
+      if(carrito[k]){ carrito[k].g += copia.g; if(copia.u) carrito[k].u = (carrito[k].u || 0) + copia.u; } else carrito[k] = copia;   // si mientras tanto lo volvió a agregar, se suman
       actualizar(); toast(`${n ? n.nombre : "El producto"} volvió al pedido`);
     }});
     return;
   }
   const b = e.target.closest("[data-k]"); if(!b) return;
   const it = carrito[b.dataset.k]; if(!it) return;
-  it.g += +b.dataset.d;
-  if(it.g <= 0) delete carrito[b.dataset.k];
+  const p = prod(it.id);
+  if(porUnidad(p)){ it.u = (it.u || 0) + Math.sign(+b.dataset.d); it.g = it.u * p.gUnidad; if(it.u <= 0) delete carrito[b.dataset.k]; }
+  else { it.g += +b.dataset.d; if(it.g <= 0) delete carrito[b.dataset.k]; }
   actualizar();
 });
-const sub = it => prod(it.id).precio*it.g/1000;
+const sub = it => { const p = prod(it.id); return porUnidad(p) ? precioUnidad(p) * it.u : p.precio*it.g/1000; };
 function limpiarCarrito(){
   const sacados = [];
   for(const k of Object.keys(carrito)){
     const p = prod(carrito[k].id);
-    if(!p || !p.stock){ sacados.push(p ? p.nombre : "un producto"); delete carrito[k]; }
+    if(!p || !p.stock){ sacados.push(p ? p.nombre : "un producto"); delete carrito[k]; continue; }
+    const it = carrito[k];   // si el local cambió un producto de "por kilo" a "por unidad" (o al revés), se acomoda
+    if(porUnidad(p)){ it.u = Math.max(1, Math.round(it.u || it.g / p.gUnidad)); it.g = it.u * p.gUnidad; }
+    else if(it.u){ delete it.u; it.g = Math.max(250, Math.round(it.g / 250) * 250); }
   }
   if(sacados.length) toast(`Sin stock: quitamos ${[...new Set(sacados)].join(", ")} de tu pedido`);
 }
@@ -1082,7 +1123,7 @@ function actualizar(){
     const det = [it.prep, it.nota && `“${it.nota}”`].filter(Boolean).join(" · ");
     return `<div class="linea">
       <div class="n"><b>${esc(p.nombre)}</b>${det?`<i>${esc(det)}</i>`:""}<small>${fmt(sub(it))}</small></div>
-      <div class="mini"><button data-k="${esc(k)}" data-d="-250" aria-label="Menos">−</button><span>${pesoTxt(it.g)}</span><button data-k="${esc(k)}" data-d="250" aria-label="Más">+</button><button class="quitar" data-quitar="${esc(k)}" aria-label="Quitar ${esc(p.nombre)} del pedido" title="Quitar del pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+      <div class="mini"><button data-k="${esc(k)}" data-d="-250" aria-label="Menos">−</button><span>${cantTxt(it)}</span><button data-k="${esc(k)}" data-d="250" aria-label="Más">+</button><button class="quitar" data-quitar="${esc(k)}" aria-label="Quitar ${esc(p.nombre)} del pedido" title="Quitar del pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
     </div>`;}).join("") :
     `<div class="vacio"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><p>Todavía no elegiste ningún corte.</p></div>`;
   pintarGrilla();
@@ -1094,7 +1135,8 @@ function armarMensaje(total){
   const nombre = $("nombre").value.trim(), dia = $("dia").value, hora = $("hora").value, obs = $("obs").value.trim();
   let m = `¡Hola Del Rivera! ${nombre ? "Soy "+nombre+". " : ""}Quiero reservar este pedido:\n\n`;
   ks.forEach(k => { const it = carrito[k];
-    m += `• ${pesoTxt(it.g)} de ${prod(it.id).nombre}${it.prep ? " — "+it.prep : ""}${it.nota ? " ("+it.nota+")" : ""}\n`; });
+    const p = prod(it.id), uni = porUnidad(p);
+    m += `• ${uni ? uTxt(it.u) : pesoTxt(it.g)} de ${p.nombre}${uni ? ` (≈ ${pesoTxt(p.gUnidad)} c/u)` : ""}${it.prep ? " — "+it.prep : ""}${it.nota ? " ("+it.nota+")" : ""}\n`; });
   m += `\nTotal estimado: ${fmt(total)}`;
   if(entrega === "uber"){
     const dir = $("dir").value.trim();
@@ -1163,7 +1205,7 @@ let pedidoId = "", pedidoFirma = "";
 function nuevoId(){ try{ return crypto.randomUUID(); }catch(e){ return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12); } }
 function registrarPedido(){
   const cuerpo = {nombre:$("nombre").value.trim(), whatsapp:$("wa").value.trim(), dia:$("dia").value, hora:$("hora").value,
-    pago:pagoTexto(), obs:$("obs").value.trim(), web:$("web").value, entrega, direccion: entrega === "uber" ? $("dir").value.trim() : "", items:Object.values(carrito).map(it => ({id:it.id, g:it.g, prep:it.prep, nota:it.nota}))};
+    pago:pagoTexto(), obs:$("obs").value.trim(), web:$("web").value, entrega, direccion: entrega === "uber" ? $("dir").value.trim() : "", items:Object.values(carrito).map(it => ({id:it.id, g:it.g, ...(it.u ? {u:it.u} : {}), prep:it.prep, nota:it.nota}))};
   const firma = JSON.stringify(cuerpo);
   if(firma !== pedidoFirma){ pedidoFirma = firma; pedidoId = nuevoId(); }
   try{ localStorage.setItem("delrivera_cliente", JSON.stringify({nombre:cuerpo.nombre, wa:cuerpo.whatsapp, dir:$("dir").value.trim()})); }catch(e){}
@@ -1407,12 +1449,12 @@ function pintarAdmin(){
         <input class="adm-in" id="admBuscar" placeholder="Buscar corte…" value="${esc(busqueda)}">
         <button class="adm-btn" data-acc="nuevo">+ Agregar producto</button>
       </div>
-      <p class="adm-ayuda">${B.productos.length} productos · ${sin ? `<b>${sin} sin stock</b>` : "todos con stock"}. Tocá el interruptor para bloquear un corte cuando se te termina.</p>
+      <p class="adm-ayuda">${B.productos.length} productos · ${sin ? `<b>${sin} sin stock</b>` : "todos con stock"}. Tocá el interruptor para bloquear un corte cuando se te termina. Para cambiar el orden, arrastrá cada corte desde <b>⠿</b>.</p>
       ${NUEVO ? `<div class="adm-nuevo"><h4 class="adm-cat">Nuevo producto</h4>${filaProducto(NUEVO, true)}</div>` : ""}
       ${Object.entries(catsDe(B)).map(([k,v]) => {
         const lista = B.productos.filter(p => p.cat===k && (!q || norm(p.nombre).includes(q)));
         if(!lista.length) return "";
-        return `<h4 class="adm-cat">${esc(v)}</h4>` + lista.map(p => filaProducto(p)).join("");
+        return `<h4 class="adm-cat">${esc(v)}</h4><div class="adm-grupo" data-cat="${esc(k)}">` + lista.map(p => filaProducto(p, false, !q)).join("") + `</div>`;
       }).join("") || `<p class="adm-ayuda">No hay productos que coincidan.</p>`}`;
   } else if(tab === "portada"){
     pintarPortadaAdmin(c);
@@ -1450,12 +1492,13 @@ function pintarAdmin(){
   }
 }
 const campo = (lab,k,v) => `<label class="adm-lab">${lab}</label><input class="adm-in" data-aj="${k}" value="${esc(v)}">`;
-function filaProducto(p, esNuevo = false){
-  const abierto = esNuevo || abiertoId === p.id, url = fotoUrl(p);
+function filaProducto(p, esNuevo = false, arrastrable = false){
+  const abierto = esNuevo || abiertoId === p.id, url = fotoUrl(p), uni = p.venta === "unidad";
   return `<div class="adm-prod ${p.stock?'':'agotado'}" data-pid="${esc(p.id)}">
     <div class="adm-fila">
+      ${arrastrable ? `<button type="button" class="adm-asa" aria-label="Arrastrar para cambiar el orden" title="Arrastrar para ordenar">⠿</button>` : ""}
       ${url ? `<img src="${url}" alt="">` : `<div class="adm-sinfoto"></div>`}
-      <div class="adm-nom"><b>${esc(p.nombre) || "<i>Sin nombre</i>"}</b><span>${p.stock ? "Con stock" : "Sin stock"}</span></div>
+      <div class="adm-nom"><b>${esc(p.nombre) || "<i>Sin nombre</i>"}</b><span>${p.stock ? "Con stock" : "Sin stock"}</span>${uni ? `<em class="adm-xu">Por unidad · ≈ ${pesoTxt(p.gUnidad)}</em>` : ""}</div>
       <label class="adm-precio">$<input type="number" min="0" step="100" data-campo="precio" value="${p.precio}"></label>
       <label class="switch" title="${p.stock?'Con stock':'Sin stock'}"><input type="checkbox" data-campo="stock" ${p.stock?'checked':''}><span></span></label>
       ${esNuevo ? "" : `<button class="adm-mas" data-acc="editar" aria-label="Editar">${abierto ? "▴" : "✎"}</button>`}
@@ -1466,6 +1509,14 @@ function filaProducto(p, esNuevo = false){
       <div class="adm-dos">
         <div style="grid-column:1/-1"><label class="adm-lab">Categoría</label><select class="adm-in" data-campo="cat">${Object.entries(catsDe(BORRADOR)).map(([k,v])=>`<option value="${k}" ${k===p.cat?'selected':''}>${esc(v)}</option>`).join("")}</select></div>
       </div>
+      <label class="adm-lab">¿Cómo se vende?</label>
+      <div class="adm-venta" role="radiogroup" aria-label="Cómo se vende">
+        <button type="button" class="venta-op ${uni?'':'on'}" role="radio" aria-checked="${!uni}" data-acc="venta" data-venta="kg">Por peso (kg)</button>
+        <button type="button" class="venta-op ${uni?'on':''}" role="radio" aria-checked="${uni}" data-acc="venta" data-venta="unidad">Por unidad</button>
+      </div>
+      ${uni ? `<label class="adm-lab">Peso aproximado de cada unidad</label>
+      <div class="adm-gramos"><input type="number" class="adm-in" min="1" max="20000" step="10" inputmode="numeric" data-campo="gUnidad" value="${p.gUnidad || 300}"><span>gramos</span></div>
+      <p class="adm-ayuda adm-calc" data-calc>${calcUnidad(p)}</p>` : `<p class="adm-ayuda">El precio de arriba es por kilo y el cliente elige cuánto peso quiere.</p>`}
       <label class="adm-lab">Foto</label>
       <div class="adm-foto-box">
         ${url ? `<img class="prev" src="${url}" alt="">` : `<div class="prev">Sin foto</div>`}
@@ -1481,6 +1532,11 @@ function filaProducto(p, esNuevo = false){
         : `<button class="adm-borrar" data-acc="borrar">Eliminar producto</button>`}
     </div>` : ""}
   </div>`;
+}
+function calcUnidad(p){
+  const g = p.gUnidad || 300;
+  return p.precio ? `Con el kilo a ${fmt(p.precio)}, cada unidad de ≈ ${pesoTxt(g)} sale <b>≈ ${fmt(p.precio * g / 1000)}</b>. El cliente elige cuántas unidades quiere.`
+    : `Cargá el precio por kilo arriba y acá vas a ver cuánto sale cada unidad.`;
 }
 function resaltar(id){
   const el = $("admCuerpo").querySelector(`[data-pid="${CSS.escape(id)}"]`); if(!el) return;
@@ -1538,7 +1594,8 @@ $("admCuerpo").addEventListener("input", e => {
   if(fila && t.dataset.campo){
     const p = prodEd(fila.dataset.pid); if(!p) return;
     const k = t.dataset.campo, esNuevo = p === NUEVO;
-    if(k==="precio") p.precio = Math.max(0, Number(t.value) || 0);
+    if(k==="precio"){ p.precio = Math.max(0, Number(t.value) || 0); const c = fila.querySelector("[data-calc]"); if(c) c.innerHTML = calcUnidad(p); }
+    else if(k==="gUnidad"){ p.gUnidad = Math.min(20000, Math.max(1, Math.round(Number(t.value) || 0))) || 300; fila.querySelector("[data-calc]").innerHTML = calcUnidad(p); }
     else if(k==="stock"){ p.stock = t.checked; marcar(); pintarAdmin(); return; }
     else if(k==="preps") p.preps = t.value.split("\n").map(s=>s.trim()).filter(Boolean);
     else if(k==="cat" || k==="foto"){
@@ -1570,6 +1627,12 @@ $("admCuerpo").addEventListener("click", e => {
   const b = e.target.closest("[data-acc]"); if(!b) return;
   const fila = b.closest("[data-pid]"), id = fila && fila.dataset.pid;
   if(b.dataset.acc==="editar"){ abiertoId = abiertoId===id ? null : id; pintarAdmin(); }
+  else if(b.dataset.acc==="venta"){
+    const p = prodEd(b.closest("[data-pid]").dataset.pid); if(!p) return;
+    if(b.dataset.venta === "unidad"){ p.venta = "unidad"; p.gUnidad = p.gUnidad || 300; }
+    else { delete p.venta; delete p.gUnidad; }
+    marcar(); pintarAdmin();
+  }
   else if(b.dataset.acc==="nuevo"){
     if(!NUEVO){
       NUEVO = {id:"n"+Date.now().toString(36), cat: BORRADOR.categorias[0].id, nombre:"", desc:"", precio:0, foto:"", preps:[], stock:true};
@@ -1586,8 +1649,10 @@ $("admCuerpo").addEventListener("click", e => {
     const L = BORRADOR.productos, ult = L.map(x => x.cat).lastIndexOf(NUEVO.cat);
     L.splice(ult === -1 ? L.length : ult + 1, 0, NUEVO);       // queda al final de su categoría
     const id = NUEVO.id, cat = catsDe(BORRADOR)[NUEVO.cat];
-    NUEVO = null; abiertoId = null; marcar(); pintarAdmin(); resaltar(id);
-    toast(`Agregado en “${cat}”. Acordate de guardar los cambios`);
+    // La pantalla queda arriba, lista para seguir cargando productos (con "Ver" se puede ir hasta el que se agregó)
+    NUEVO = null; abiertoId = null; marcar(); pintarAdmin();
+    scrollInstant(0);
+    toast(`Agregado en “${cat}”. Falta guardar`, {label:"Ver", fn: () => resaltar(id)});
   }
   else if(b.dataset.acc==="cancelarNuevo"){ NUEVO = null; pintarAdmin(); }
   else if(b.dataset.acc==="nuevaCat"){
@@ -1682,6 +1747,7 @@ function fechaHora(ts){
 }
 const nombreMes = ym => { const [y, m] = ym.split("-"); return MESES[+m - 1].replace(/^./, c => c.toUpperCase()) + " " + y; };
 const kgFmt = g => (g/1000).toLocaleString("es-AR", {maximumFractionDigits:2}) + " kg";
+const cantItem = i => i.u ? `${i.u} u. <small>(≈ ${kgFmt(i.g)})</small>` : kgFmt(i.g);
 function waLink(num){
   let d = String(num).replace(/\D/g, "");
   if(!d.startsWith("54")){ d = d.replace(/^0/, ""); d = "549" + d; }
@@ -1768,7 +1834,7 @@ function vistaPedidos(){
             : p.retiro && p.retiro.dia ? `<span>🗓 Retira ${esc(p.retiro.dia)}${p.retiro.hora ? " · " + esc(p.retiro.hora) : ""}</span>` : ""}
           ${p.pago ? `<span>💳 ${esc(p.pago)}</span>` : ""}
         </div>
-        <ul class="ped-items">${p.items.map(i => `<li><span><b>${kgFmt(i.g)}</b> ${esc(i.nombre)}${i.prep ? ` <i>— ${esc(i.prep)}</i>` : ""}${i.nota ? ` <em>“${esc(i.nota)}”</em>` : ""}</span><span>${fmt(i.subtotal)}</span></li>`).join("")}</ul>
+        <ul class="ped-items">${p.items.map(i => `<li><span><b>${cantItem(i)}</b> ${esc(i.nombre)}${i.prep ? ` <i>— ${esc(i.prep)}</i>` : ""}${i.nota ? ` <em>“${esc(i.nota)}”</em>` : ""}</span><span>${fmt(i.subtotal)}</span></li>`).join("")}</ul>
         ${p.obs ? `<p class="ped-obs">Aclaraciones: ${esc(p.obs)}</p>` : ""}
         <button class="ped-borrar" data-acc="borrarPed" data-id="${esc(p.id)}">Borrar</button>
       </article>`).join("")}`;
@@ -1778,8 +1844,8 @@ function agrupar(L){
   const m = new Map();
   for(const p of L) for(const i of p.items){
     const k = i.id + "|" + i.nombre;
-    const a = m.get(k) || {nombre: i.nombre, cat: i.catNombre || "", g: 0, monto: 0, pedidos: new Set()};
-    a.g += i.g; a.monto += i.subtotal; a.pedidos.add(p.id); m.set(k, a);
+    const a = m.get(k) || {nombre: i.nombre, cat: i.catNombre || "", g: 0, u: 0, monto: 0, pedidos: new Set()};
+    a.g += i.g; a.u += i.u || 0; a.monto += i.subtotal; a.pedidos.add(p.id); m.set(k, a);
   }
   const campo = {kg: x => x.g, monto: x => x.monto, veces: x => x.pedidos.size}[HIST.orden];
   return [...m.values()].sort((a, b) => campo(b) - campo(a));
@@ -1793,7 +1859,7 @@ function tablaVentas(L){
       <div class="rank-info">
         <div class="rank-top"><b>${esc(f.nombre)}</b><span>${HIST.orden === "monto" ? fmt(f.monto) : HIST.orden === "veces" ? f.pedidos.size + " pedido" + (f.pedidos.size===1?"":"s") : kgFmt(f.g)}</span></div>
         <div class="rank-barra"><i style="width:${Math.max(2, campo(f) / max * 100)}%"></i></div>
-        <small>${kgFmt(f.g)} · ${f.pedidos.size} pedido${f.pedidos.size===1?'':'s'} · ${fmt(f.monto)}${f.cat ? " · " + esc(f.cat) : ""}</small>
+        <small>${f.u ? f.u + " u. (≈ " + kgFmt(f.g) + ")" : kgFmt(f.g)} · ${f.pedidos.size} pedido${f.pedidos.size===1?'':'s'} · ${fmt(f.monto)}${f.cat ? " · " + esc(f.cat) : ""}</small>
       </div>
     </li>`).join("")}</ol>`;
 }
@@ -1816,11 +1882,11 @@ function vistaVentas(){
 
 function descargarCSV(){
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const filas = [["Fecha","Hora","Cliente","WhatsApp","Producto","Categoría","Preparación","Nota","Kilos","Precio por kg","Subtotal","Total del pedido","Pago","Entrega","Dirección","Día y horario","Aclaraciones"]];
+  const filas = [["Fecha","Hora","Cliente","WhatsApp","Producto","Categoría","Preparación","Nota","Unidades","Kilos","Precio por kg","Subtotal","Total del pedido","Pago","Entrega","Dirección","Día y horario","Aclaraciones"]];
   for(const p of [...HIST.lista].reverse()){
     const d = new Date(p.ts - HORA_AR), fecha = d.toISOString().slice(0, 10), hora = d.toISOString().slice(11, 16);
     for(const i of p.items) filas.push([fecha, hora, p.nombre, p.whatsapp, i.nombre, i.catNombre, i.prep, i.nota,
-      (i.g / 1000).toString().replace(".", ","), i.precioKg, i.subtotal, p.total, p.pago, p.entrega === "uber" ? "Envío Uber" : "Retiro en el local", p.direccion || "", [p.retiro?.dia, p.retiro?.hora].filter(Boolean).join(" "), p.obs]);
+      i.u || "", (i.g / 1000).toString().replace(".", ","), i.precioKg, i.subtotal, p.total, p.pago, p.entrega === "uber" ? "Envío Uber" : "Retiro en el local", p.direccion || "", [p.retiro?.dia, p.retiro?.hora].filter(Boolean).join(" "), p.obs]);
   }
   const csv = "﻿" + filas.map(f => f.map(q).join(";")).join("\r\n");
   const a = document.createElement("a");
@@ -2051,6 +2117,73 @@ document.addEventListener("keydown", e => {
 document.querySelectorAll("select").forEach(mejorarSelect);
 new MutationObserver(ms => { for(const m of ms) for(const n of m.addedNodes){ if(n.nodeType !== 1) continue; if(n.matches("select")) mejorarSelect(n); n.querySelectorAll && n.querySelectorAll("select").forEach(mejorarSelect); } })
   .observe(document.body, {childList:true, subtree:true});
+
+// ===== Ordenar los cortes arrastrando (con el mouse o con el dedo) =====
+let arrastre = null;
+function ordenGrupo(grupo){ return [...grupo.querySelectorAll(":scope > .adm-prod")].map(x => x.dataset.pid); }
+function aplicarOrden(cat, ids){
+  const L = BORRADOR.productos, lugares = [], porId = new Map();
+  L.forEach((p, i) => { if(p.cat === cat){ lugares.push(i); porId.set(p.id, p); } });
+  const nuevos = ids.map(id => porId.get(id)).filter(Boolean);
+  if(nuevos.length !== lugares.length) return false;
+  let cambio = false;
+  lugares.forEach((i, n) => { if(L[i] !== nuevos[n]) cambio = true; L[i] = nuevos[n]; });
+  return cambio;
+}
+function ubicarHueco(y){
+  const {grupo, fila, hueco} = arrastre;
+  const otros = [...grupo.children].filter(x => x !== fila && x !== hueco);
+  const antesDe = otros.find(x => { const r = x.getBoundingClientRect(); return y < r.top + r.height / 2; });
+  if(antesDe){ if(hueco.nextSibling !== antesDe) grupo.insertBefore(hueco, antesDe); }
+  else if(grupo.lastElementChild !== hueco) grupo.appendChild(hueco);
+}
+function moverArrastre(){
+  if(!arrastre) return;
+  const {fila, y, dy} = arrastre, alto = innerHeight, borde = 90;
+  const vel = y < borde ? -Math.ceil((borde - y) / 6) : y > alto - borde ? Math.ceil((y - (alto - borde)) / 6) : 0;
+  if(vel) window.scrollBy(0, vel);
+  fila.style.top = (y - dy) + "px";
+  ubicarHueco(y);
+  arrastre.raf = requestAnimationFrame(moverArrastre);
+}
+function soltarArrastre(){
+  if(!arrastre) return;
+  const {fila, hueco, grupo, antes, raf} = arrastre; arrastre = null;
+  cancelAnimationFrame(raf);
+  grupo.insertBefore(fila, hueco); hueco.remove();
+  fila.classList.remove("arrastrando"); fila.style.cssText = "";
+  document.body.classList.remove("ordenando");
+  const ahora = ordenGrupo(grupo);
+  if(ahora.join() !== antes.join() && aplicarOrden(grupo.dataset.cat, ahora)){ marcar(); toast("Orden cambiado. Acordate de guardar los cambios"); }
+}
+$("admCuerpo").addEventListener("pointerdown", e => {
+  const asa = e.target.closest(".adm-asa"); if(!asa || arrastre || e.button > 0) return;
+  const fila = asa.closest(".adm-prod"), grupo = fila && fila.parentElement;
+  if(!grupo || !grupo.classList.contains("adm-grupo")) return;
+  e.preventDefault();
+  const r = fila.getBoundingClientRect();
+  const hueco = document.createElement("div"); hueco.className = "adm-hueco"; hueco.style.height = r.height + "px";
+  grupo.insertBefore(hueco, fila);
+  fila.classList.add("arrastrando");
+  Object.assign(fila.style, {left: r.left + "px", top: r.top + "px", width: r.width + "px"});
+  document.body.classList.add("ordenando");
+  try{ asa.setPointerCapture(e.pointerId); }catch(err){}
+  arrastre = {fila, grupo, hueco, asa, y: e.clientY, dy: e.clientY - r.top, antes: ordenGrupo(grupo)};
+  arrastre.antes = arrastre.antes;   // orden antes de mover (la fila todavía está en su lugar)
+  arrastre.raf = requestAnimationFrame(moverArrastre);
+});
+document.addEventListener("pointermove", e => { if(arrastre){ e.preventDefault(); arrastre.y = e.clientY; } }, {passive:false});
+document.addEventListener("pointerup", soltarArrastre);
+document.addEventListener("pointercancel", soltarArrastre);
+// Con el teclado: flechas arriba / abajo sobre la manija
+$("admCuerpo").addEventListener("keydown", e => {
+  const asa = e.target.closest && e.target.closest(".adm-asa"); if(!asa || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+  e.preventDefault();
+  const fila = asa.closest(".adm-prod"), grupo = fila.parentElement, ids = ordenGrupo(grupo), i = ids.indexOf(fila.dataset.pid), j = i + (e.key === "ArrowUp" ? -1 : 1);
+  if(j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  if(aplicarOrden(grupo.dataset.cat, ids)){ marcar(); pintarAdmin(); const a = $("admCuerpo").querySelector(`[data-pid="${CSS.escape(fila.dataset.pid)}"] .adm-asa`); if(a) a.focus(); }
+});
 
 pintarFiltros(); pintarTodo(); ruta();
 </script>

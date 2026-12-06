@@ -177,7 +177,9 @@ export function validar(d){
   const productos = d.productos.slice(0, 500).filter(p => p && /^[\w-]{1,40}$/.test(p.id) && txt(p.nombre, 80).trim()).map(p => ({
     id: p.id, cat: ids.has(p.cat) ? p.cat : categorias[0].id, nombre: txt(p.nombre, 80).trim(), desc: txt(p.desc, 300),
     precio: Math.min(10_000_000, Math.max(0, Math.round(Number(p.precio) || 0))), foto: esFoto(p.foto) ? p.foto : "",
-    preps: Array.isArray(p.preps) ? p.preps.slice(0, 12).map(x => txt(x, 60).trim()).filter(Boolean) : [], stock: p.stock !== false }));
+    preps: Array.isArray(p.preps) ? p.preps.slice(0, 12).map(x => txt(x, 60).trim()).filter(Boolean) : [], stock: p.stock !== false,
+    // Venta por kilo (lo normal) o por unidad: en ese caso se guarda cuánto pesa más o menos cada unidad
+    ...(p.venta === "unidad" ? {venta:"unidad", gUnidad: Math.min(20000, Math.max(1, Math.round(Number(p.gUnidad) || 300)))} : {}) }));
   const a = d.ajustes || {};
   const ajustes = {
     whatsapp: txt(a.whatsapp, 20).replace(/\D/g, ""), direccion: txt(a.direccion, 150), horarioTexto: txt(a.horarioTexto, 150),
@@ -207,9 +209,14 @@ export function armarPedido(b, catalogo){
   const cats = new Map((catalogo?.categorias || []).map(c => [c.id, c.nombre]));
   const items = [];
   for(const it of b.items){
-    const p = prods.get(it && it.id); const g = Math.round(Number(it && it.g));
-    if(!p || !(g > 0 && g <= 100000)) continue;
+    const p = prods.get(it && it.id); if(!p) continue;
+    // Por unidad: el cliente pide unidades y el peso (y el precio) se estiman con el peso aproximado de cada una
+    const porUnidad = p.venta === "unidad" && p.gUnidad > 0;
+    const u = porUnidad ? Math.round(Number(it.u) || Number(it.g) / p.gUnidad || 0) : 0;
+    const g = porUnidad ? u * p.gUnidad : Math.round(Number(it && it.g));
+    if(porUnidad ? !(u >= 1 && u <= 500) : !(g > 0 && g <= 100000)) continue;
     items.push({id:p.id, nombre:p.nombre, cat:p.cat, catNombre:cats.get(p.cat) || "", g, precioKg:p.precio,
+      ...(porUnidad ? {u, gUnidad:p.gUnidad} : {}),
       subtotal: Math.round(p.precio * g / 1000), prep: solo(it.prep, 60), nota: solo(it.nota, 150)});
   }
   if(!items.length) return {error:"Los productos del pedido ya no están disponibles"};
