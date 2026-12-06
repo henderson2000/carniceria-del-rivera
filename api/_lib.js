@@ -165,8 +165,24 @@ function validarPortada(p){
   return {slides: slides.slice(0, 8).filter(x => x && /^[\w-]{1,40}$/.test(x.id) && (esArchivo(x.url) || /^products\/[a-f0-9]{12}\.webp$/.test(x.url))).map(x => ({
     id: x.id, tipo: x.tipo === "video" ? "video" : "imagen", url: x.url,
     kicker: txt(x.kicker, 60), titulo: txt(x.titulo, 120), texto: txt(x.texto, 280), boton: txt(x.boton, 40),
-    accion: ["cortes","whatsapp","ninguno"].includes(x.accion) ? x.accion : "cortes",
+    accion: ["cortes","whatsapp","ninguno","producto"].includes(x.accion) ? x.accion : "cortes",
+    prodId: /^[\w-]{1,40}$/.test(x.prodId || "") ? x.prodId : "",
+    // Días de la semana en que se muestra (0 = domingo … 6 = sábado). Vacío o los 7 = todos los días
+    dias: Array.isArray(x.dias) ? [...new Set(x.dias.filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort() : [0,1,2,3,4,5,6],
     oscuro: Math.min(85, Math.max(0, Math.round(Number(x.oscuro) || 0))), activo: x.activo !== false }))};
+}
+const idsValidos = (L, ids) => Array.isArray(L) ? [...new Set(L.filter(x => typeof x === "string" && ids.has(x)))].slice(0, 20) : [];
+const lineas = (L, max, largo) => Array.isArray(L) ? L.slice(0, max).map(x => txt(x, largo).trim()).filter(Boolean) : [];
+function validarRecetas(L, ids){
+  return (Array.isArray(L) ? L : []).slice(0, 100).filter(r => r && /^[\w-]{1,40}$/.test(r.id) && txt(r.titulo, 100).trim()).map(r => ({
+    id: r.id, titulo: txt(r.titulo, 100).trim(), texto: txt(r.texto, 400), foto: esFoto(r.foto) ? r.foto : "",
+    tiempo: txt(r.tiempo, 30), porciones: txt(r.porciones, 30),
+    ingredientes: lineas(r.ingredientes, 40, 120), pasos: lineas(r.pasos, 30, 600),
+    cortes: idsValidos(r.cortes, ids), activo: r.activo !== false }));
+}
+function validarParecidos(L, ids){
+  return (Array.isArray(L) ? L : []).slice(0, 100).filter(x => x && /^[\w-]{1,40}$/.test(x.id) && txt(x.titulo, 80).trim()).map(x => ({
+    id: x.id, titulo: txt(x.titulo, 80).trim(), texto: txt(x.texto, 400), cortes: idsValidos(x.cortes, ids) }));
 }
 export function validar(d){
   if(!d || typeof d !== "object" || !Array.isArray(d.productos) || !Array.isArray(d.categorias)) return null;
@@ -190,7 +206,9 @@ export function validar(d){
   };
   // Si en "Dirección" llega un link, se guarda como link del mapa
   if(/^https?:\/\//i.test(ajustes.direccion.trim())){ if(!ajustes.mapsLink && /^https:/i.test(ajustes.direccion.trim())) ajustes.mapsLink = ajustes.direccion.trim(); ajustes.direccion = "Ricardo Rojas 9031 esq. Manuel de Falla · Córdoba"; }
-  return {categorias, productos, ajustes, portada: validarPortada(d.portada)};
+  const idsProd = new Set(productos.map(p => p.id));
+  return {categorias, productos, ajustes, portada: validarPortada(d.portada),
+    recetas: validarRecetas(d.recetas, idsProd), parecidos: validarParecidos(d.parecidos, idsProd)};
 }
 
 export const json = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {status, headers:{"Content-Type":"application/json; charset=utf-8", "Cache-Control":cache}});

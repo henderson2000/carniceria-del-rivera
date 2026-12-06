@@ -86,6 +86,55 @@
   .carrito-btn .bolita{background:#fff;color:var(--vino)}
   .bolita{background:var(--vino);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.75rem;padding:0 6px}
   @media(max-width:820px){.menu{display:none}}
+  .vistas-tabs{display:none}
+  @media(max-width:820px){
+    .vistas-tabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+    .vistas-tabs::-webkit-scrollbar{display:none}
+    .vistas-tabs a{flex:none;text-decoration:none;color:var(--tinta);font-weight:600;font-size:.9rem;padding:7px 16px;border-radius:999px;border:1px solid var(--linea);background:#fff}
+    .vistas-tabs a.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+  }
+  .menu a.on{color:var(--vino);font-weight:700}
+  body:not(.hay-recetas) .si-recetas, body:not(.hay-parecidos) .si-parecidos{display:none !important}
+  .vista{display:none}
+  body.ver-recetas #recetas, body.ver-parecidos #parecidos{display:block}
+  body.ver-recetas :is(header.hero,#cortes,#local), body.ver-parecidos :is(header.hero,#cortes,#local){display:none}
+  .v-buscar{width:100%;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:13px 18px;font:inherit;font-size:1rem;margin:0 0 18px}
+  .rec-grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .rec-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .rec-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+  .rec-card .rf{aspect-ratio:4/3;background:#efe9df center/cover}
+  .rec-card .rf img{width:100%;height:100%;object-fit:cover;display:block}
+  .rec-card .ri{padding:14px 16px 16px}
+  .rec-card h3{font-family:var(--serif);font-size:1.25rem;line-height:1.2;margin-bottom:6px}
+  .rec-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--gris);font-size:.86rem;font-weight:500}
+  .rec-vacio,.par-vacio{color:var(--gris);text-align:center;padding:40px 10px}
+  .rec-volver{display:inline-flex;align-items:center;gap:6px;color:var(--vino);font-weight:700;text-decoration:none;margin-bottom:16px}
+  .rec-det{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"foto cab" "foto cuerpo" "cortes cuerpo";grid-template-rows:auto auto 1fr;column-gap:34px;row-gap:6px;align-items:start}
+  .rd-foto{grid-area:foto}.rd-cab{grid-area:cab}.rd-cortes{grid-area:cortes}.rd-cuerpo{grid-area:cuerpo}
+  .rd-cortes h4{margin-top:18px}
+  .v-buscar:focus{outline:none;border-color:var(--vino);box-shadow:0 0 0 3px rgba(123,40,42,.12)}
+  .vistas-tabs a{font-family:var(--sans)}
+  .rec-det .rf{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#efe9df}
+  .rec-det .rf img{width:100%;height:100%;object-fit:cover;display:block}
+  .rec-det h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin:0 0 10px}
+  .rec-det .intro{color:var(--gris);margin:10px 0 18px;line-height:1.55}
+  .rec-det h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vino);margin:22px 0 10px}
+  .rec-ing{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  .rec-ing li{padding-left:18px;position:relative}.rec-ing li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--dorado)}
+  .rec-pasos{padding:0;margin:0;list-style:none;counter-reset:p;display:grid;gap:14px}
+  .rec-pasos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;line-height:1.55}
+  .rec-pasos li::before{content:counter(p);width:28px;height:28px;border-radius:50%;background:var(--vino);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
+  .mini-prods{display:grid;gap:10px}
+  .mini-prod{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:10px}
+  .mini-prod img,.mini-prod .mp-sin{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:#efe9df}
+  .mini-prod .mp-n{flex:1;min-width:0}.mini-prod .mp-n b{display:block;line-height:1.2}.mini-prod .mp-n small{color:var(--gris);font-weight:500}
+  .mini-prod .btn{padding:10px 16px;font-size:.9rem;flex:none}
+  .mini-prod .btn[disabled]{background:#cfc9bf;border-color:#cfc9bf;cursor:default}
+  .par-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .par-card{background:#fffdf8;border:1px solid var(--linea);border-radius:20px;padding:18px}
+  .par-card h3{font-family:var(--serif);font-size:1.35rem;margin-bottom:4px}
+  .par-card p{color:var(--gris);margin-bottom:14px;line-height:1.5}
+  @media(max-width:760px){.rec-det{grid-template-columns:1fr;grid-template-areas:"foto" "cab" "cortes" "cuerpo";grid-template-rows:none;row-gap:14px}.rd-cortes h4{margin-top:4px}.par-lista,.rec-grilla{grid-template-columns:1fr}}
 
   /* Hero */
   .hero{padding:18px 0 0}
@@ -661,6 +710,8 @@
     </a>
     <ul class="menu">
       <li><a href="#cortes">Cortes</a></li>
+      <li class="si-recetas"><a href="#recetas">Recetas</a></li>
+      <li class="si-parecidos"><a href="#parecidos">Parecidos</a></li>
       <li><a href="#como">Cómo pedir</a></li>
       <li><a href="#local">El local</a></li>
     </ul>
@@ -668,6 +719,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
       <span>Mi pedido</span><span class="bolita" id="contador">0</span>
     </button>
+  </div>
+  <div class="vistas-tabs" id="vistasTabs">
+    <a href="#cortes" data-v="tienda">Cortes</a><a href="#recetas" data-v="recetas" class="si-recetas">Recetas</a><a href="#parecidos" data-v="parecidos" class="si-parecidos">Parecidos</a>
   </div>
 </nav>
 
@@ -703,6 +757,20 @@
     <div class="filtros" id="filtros"></div>
     <div class="grilla" id="grilla"></div>
     <p class="aclaracion">Precios de referencia en pesos argentinos. El importe final puede variar según el peso exacto. Fotos de referencia; la presentación del local puede variar. <a href="creditos-fotos.html">Fuentes de las imágenes</a>.</p>
+  </div>
+</section>
+
+<section id="recetas" class="vista">
+  <div class="wrap" id="recetasCuerpo"></div>
+</section>
+<section id="parecidos" class="vista">
+  <div class="wrap">
+    <div class="encabezado">
+      <div><small>¿No está el que buscás?</small><h2>Cortes parecidos</h2></div>
+      <p>Si se terminó un corte o lo conocés con otro nombre, acá te contamos cuáles se usan igual.</p>
+    </div>
+    <input class="v-buscar" id="parBuscar" type="search" placeholder="Buscá un corte… (ej: vacío)" aria-label="Buscar un corte">
+    <div id="parecidosCuerpo"></div>
   </div>
 </section>
 
@@ -828,7 +896,7 @@
         <button class="btn-sec" onclick="cerrarSesion()"><span class="txt-largo">Cerrar sesión</span><span class="txt-corto">Salir</span></button>
       </div>
     </div>
-    <div class="adm-tabs"><button class="adm-tab on" data-tab="productos">Productos y stock</button><button class="adm-tab" data-tab="pedidos">Pedidos</button><button class="adm-tab" data-tab="ventas">Más vendidos</button><button class="adm-tab" data-tab="portada">Portada</button><button class="adm-tab" data-tab="categorias">Categorías</button><button class="adm-tab" data-tab="pagos">Pagos</button><button class="adm-tab" data-tab="local">Retiro y contacto</button></div>
+    <div class="adm-tabs"><button class="adm-tab on" data-tab="productos">Productos y stock</button><button class="adm-tab" data-tab="pedidos">Pedidos</button><button class="adm-tab" data-tab="ventas">Más vendidos</button><button class="adm-tab" data-tab="portada">Portada</button><button class="adm-tab" data-tab="recetas">Recetas</button><button class="adm-tab" data-tab="parecidos">Parecidos</button><button class="adm-tab" data-tab="categorias">Categorías</button><button class="adm-tab" data-tab="pagos">Pagos</button><button class="adm-tab" data-tab="local">Retiro y contacto</button></div>
   </header>
   <main class="adm-main" id="admCuerpo"></main>
   <div class="adm-pie">
@@ -986,9 +1054,18 @@ function sanear(d){
   const slides = (d.portada && Array.isArray(d.portada.slides) ? d.portada.slides : []).slice(0, 8)
     .filter(x => x && x.id && typeof x.url === "string" && (esUrlFoto(x.url) || /^products\/[a-f0-9]{12}\.webp$/.test(x.url)))
     .map(x => ({id:String(x.id), tipo: x.tipo === "video" ? "video" : "imagen", url:x.url, kicker:String(x.kicker ?? ""), titulo:String(x.titulo ?? ""),
-      texto:String(x.texto ?? ""), boton:String(x.boton ?? ""), accion: ["cortes","whatsapp","ninguno"].includes(x.accion) ? x.accion : "cortes",
+      texto:String(x.texto ?? ""), boton:String(x.boton ?? ""), accion: ["cortes","whatsapp","ninguno","producto"].includes(x.accion) ? x.accion : "cortes",
+      prodId: String(x.prodId ?? ""), dias: Array.isArray(x.dias) ? x.dias.filter(n => Number.isInteger(n) && n >= 0 && n <= 6) : [0,1,2,3,4,5,6],
       oscuro: Math.min(85, Math.max(0, Number(x.oscuro) || 0)), activo: x.activo !== false}));
-  return {categorias, productos, ajustes:a, portada:{slides}};
+  const idsP = new Set(productos.map(p => p.id)), soloIds = L => Array.isArray(L) ? [...new Set(L.map(String).filter(x => idsP.has(x)))] : [];
+  const lineasDe = L => Array.isArray(L) ? L.map(String).map(x => x.trim()).filter(Boolean) : [];
+  const recetas = (Array.isArray(d.recetas) ? d.recetas : []).filter(r => r && r.id && String(r.titulo || "").trim()).map(r => ({
+    id:String(r.id), titulo:String(r.titulo), texto:String(r.texto ?? ""), foto: typeof r.foto === "string" && (/^[a-f0-9]{12}$/.test(r.foto) || esUrlFoto(r.foto)) ? r.foto : "",
+    tiempo:String(r.tiempo ?? ""), porciones:String(r.porciones ?? ""), ingredientes:lineasDe(r.ingredientes), pasos:lineasDe(r.pasos),
+    cortes:soloIds(r.cortes), activo: r.activo !== false}));
+  const parecidos = (Array.isArray(d.parecidos) ? d.parecidos : []).filter(x => x && x.id && String(x.titulo || "").trim()).map(x => ({
+    id:String(x.id), titulo:String(x.titulo), texto:String(x.texto ?? ""), cortes:soloIds(x.cortes)}));
+  return {categorias, productos, ajustes:a, portada:{slides}, recetas, parecidos};
 }
 
 // ===== Catálogo =====
@@ -1256,8 +1333,77 @@ function pintarRetiroYContacto(){
 ["nombre","wa","dir","hora","obs"].forEach(id => $(id).addEventListener("input", actualizar));
 $("dia").addEventListener("change", () => { pintarHoras(); actualizar(); });
 
-function pintarTodo(){ CATS = catsDe(TIENDA); if(filtro!=="todos" && !CATS[filtro]) filtro = "todos"; pintarFiltros(); pintarRetiroYContacto(); pintarEntrega(); pintarPago(); pintarPortada(); actualizar(); }
+function pintarTodo(){ CATS = catsDe(TIENDA); if(filtro!=="todos" && !CATS[filtro]) filtro = "todos"; pintarFiltros(); pintarRetiroYContacto(); pintarEntrega(); pintarPago(); pintarPortada(); pintarVista(); actualizar(); }
 
+
+// ===== Recetas y Parecidos =====
+const VISTAS = ["recetas", "parecidos"];
+let vista = "tienda";
+function miniProd(id){
+  const p = prod(id); if(!p) return "";
+  const url = fotoUrl(p), precio = porUnidad(p) ? `${fmt(precioUnidad(p))} c/u aprox.` : `${fmt(p.precio)} / kg`;
+  return `<div class="mini-prod">${url ? `<img src="${url}" alt="" loading="lazy">` : `<div class="mp-sin"></div>`}
+    <div class="mp-n"><b>${esc(p.nombre)}</b><small>${p.stock ? precio : "Sin stock por ahora"}</small></div>
+    <button class="btn" data-pedir="${esc(p.id)}" ${p.stock ? "" : "disabled"}>${p.stock ? "Pedir" : "Sin stock"}</button></div>`;
+}
+const fotoReceta = r => r.foto ? (esUrlFoto(r.foto) ? r.foto : `products/${r.foto}.webp`) : (r.cortes.map(id => fotoUrl(prod(id) || {})).find(Boolean) || "");
+function pintarRecetas(){
+  const c = $("recetasCuerpo"), L = (TIENDA.recetas || []).filter(r => r.activo);
+  const id = decodeURIComponent((location.hash.split("/")[1] || "")), r = id && L.find(x => x.id === id);
+  if(r){
+    const f = fotoReceta(r);
+    c.innerHTML = `<a href="#recetas" class="rec-volver">← Todas las recetas</a>
+      <article class="rec-det">
+        ${f ? `<div class="rf rd-foto"><img src="${f}" alt="${esc(r.titulo)}"></div>` : ""}
+        <div class="rd-cab"><h2>${esc(r.titulo)}</h2>
+          ${r.tiempo || r.porciones ? `<div class="rec-meta">${r.tiempo ? `<span>⏱ ${esc(r.tiempo)}</span>` : ""}${r.porciones ? `<span>🍽 ${esc(r.porciones)}</span>` : ""}</div>` : ""}
+          ${r.texto ? `<p class="intro">${esc(r.texto)}</p>` : ""}</div>
+        ${r.cortes.length ? `<div class="rd-cortes"><h4>Pedí los cortes para esta receta</h4><div class="mini-prods">${r.cortes.map(miniProd).join("")}</div></div>` : ""}
+        <div class="rd-cuerpo">
+          ${r.ingredientes.length ? `<h4>Ingredientes</h4><ul class="rec-ing">${r.ingredientes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${r.pasos.length ? `<h4>Preparación</h4><ol class="rec-pasos">${r.pasos.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol>` : ""}
+        </div>
+      </article>`;
+    return;
+  }
+  c.innerHTML = `<div class="encabezado"><div><small>Ideas para cocinar</small><h2>Recetas</h2></div>
+      <p>Recetas fáciles con nuestros cortes. Elegí una y pedí lo que necesitás desde acá.</p></div>
+    ${L.length ? `<div class="rec-grilla">${L.map(r => { const f = fotoReceta(r); return `<a class="rec-card" href="#recetas/${encodeURIComponent(r.id)}">
+      <div class="rf">${f ? `<img src="${f}" alt="" loading="lazy">` : ""}</div>
+      <div class="ri"><h3>${esc(r.titulo)}</h3><div class="rec-meta">${r.tiempo ? `<span>⏱ ${esc(r.tiempo)}</span>` : ""}${r.porciones ? `<span>🍽 ${esc(r.porciones)}</span>` : ""}${r.cortes.length ? `<span>${r.cortes.length} corte${r.cortes.length === 1 ? "" : "s"}</span>` : ""}</div></div></a>`; }).join("")}</div>`
+      : `<p class="rec-vacio">Pronto vas a encontrar recetas acá.</p>`}`;
+}
+function pintarParecidos(){
+  const q = norm($("parBuscar").value || ""), L = (TIENDA.parecidos || []).filter(x => !q || norm(x.titulo + " " + x.texto + " " + x.cortes.map(id => prod(id)?.nombre || "").join(" ")).includes(q));
+  $("parecidosCuerpo").innerHTML = L.length ? `<div class="par-lista">${L.map(x => `<article class="par-card">
+      <h3>${esc(x.titulo)}</h3>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}
+      <div class="mini-prods">${x.cortes.map(miniProd).join("")}</div></article>`).join("")}</div>`
+    : `<p class="par-vacio">${q ? "No encontramos ese corte. Probá con otro nombre." : "Pronto vas a encontrar acá los cortes parecidos."}</p>`;
+}
+$("parBuscar").addEventListener("input", pintarParecidos);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pedir]"); if(!b || b.disabled) return;
+  e.preventDefault(); if(b.closest("#admin")) return;     // en la vista previa del panel no abre nada
+  pedirProducto(b.dataset.pedir);
+});
+// Abre directamente un producto para elegirlo (desde la portada, una receta o un parecido)
+function pedirProducto(id){
+  const p = prod(id);
+  if(p && p.stock){ abrirModal(id); return; }
+  toast(p ? `${p.nombre} está sin stock por ahora` : "Ese corte ya no está disponible");
+  location.hash = "#cortes";
+}
+function pintarVista(){
+  const h = location.hash.replace("#", "").split("/")[0];
+  vista = VISTAS.includes(h) ? h : "tienda";
+  document.body.classList.toggle("ver-recetas", vista === "recetas");
+  document.body.classList.toggle("ver-parecidos", vista === "parecidos");
+  document.body.classList.toggle("hay-recetas", (TIENDA.recetas || []).some(r => r.activo));
+  document.body.classList.toggle("hay-parecidos", (TIENDA.parecidos || []).length > 0);
+  document.querySelectorAll("#vistasTabs a, .menu a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + vista || (vista === "tienda" && a.dataset.v === "tienda")));
+  if(vista === "recetas") pintarRecetas();
+  if(vista === "parecidos") pintarParecidos();
+}
 
 // ===== Portada (banner) =====
 function htmlSlide(sl, enPanel){
@@ -1269,6 +1415,7 @@ function htmlSlide(sl, enPanel){
   const wa = `https://wa.me/${TIENDA.ajustes.whatsapp}?text=${encodeURIComponent("¡Hola Del Rivera! Vi esto en la página: " + (sl.titulo || sl.kicker || "la promo"))}`;
   const boton = sl.accion === "ninguno" || !sl.boton ? "" : sl.accion === "whatsapp"
     ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">${esc(sl.boton)} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`
+    : sl.accion === "producto" && sl.prodId ? `<a class="btn" href="#cortes" data-pedir="${esc(sl.prodId)}">${esc(sl.boton)} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`
     : `<a class="btn" href="#cortes">${esc(sl.boton)} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`;
   const hayTexto = sl.kicker || sl.titulo || sl.texto || boton;
   return `${media}<div class="hslide-velo" style="${hayTexto ? velo : ""}"></div>
@@ -1276,8 +1423,9 @@ function htmlSlide(sl, enPanel){
 }
 let slideAct = 0, slideTimer = null, firmaPortada = "";
 function pintarPortada(){
-  const S = (TIENDA.portada?.slides || []).filter(x => x.activo);
-  const firma = JSON.stringify(S) + TIENDA.ajustes.whatsapp;
+  const hoy = new Date(Date.now() - 3 * 3600e3).getUTCDay();     // día de la semana en Argentina
+  const S = (TIENDA.portada?.slides || []).filter(x => x.activo && (!x.dias.length || x.dias.includes(hoy)));
+  const firma = JSON.stringify(S) + TIENDA.ajustes.whatsapp + hoy;
   if(firma === firmaPortada) return;          // nada cambió: no reiniciar el carrusel ni los videos
   firmaPortada = firma;
   const card = $("heroCard"), cont = $("heroSlides"), dots = $("heroDots");
@@ -1305,6 +1453,7 @@ function programarSlides(){
   const n = $("heroSlides").children.length;
   if(n > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) slideTimer = setInterval(() => { if(!document.hidden) mostrarSlide(slideAct + 1); }, 7000);
 }
+setInterval(() => { if(!document.hidden) pintarPortada(); }, 10 * 60e3);   // a medianoche cambia qué imágenes se muestran
 $("heroDots").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if(b){ mostrarSlide(+b.dataset.n); programarSlides(); } });
 (() => {  // deslizar con el dedo
   let x0 = null;
@@ -1426,8 +1575,13 @@ function cerrarSesion(){
   toast("Cerraste sesión");
 }
 function ruta(){
-  if(location.hash === "#panel"){ sesion ? mostrarAdmin() : abrirLogin(); }
-  else { cerrarLogin(); ocultarAdmin(); }
+  if(location.hash === "#panel"){ sesion ? mostrarAdmin() : abrirLogin(); return; }
+  cerrarLogin(); ocultarAdmin();
+  const antes = vista; pintarVista();
+  if(vista !== "tienda" || antes !== "tienda") scrollInstant(0);
+  if(vista === "tienda" && antes !== "tienda" && location.hash.length > 1){   // volver de Recetas/Parecidos a una sección de la tienda
+    const el = document.getElementById(location.hash.slice(1)); if(el) requestAnimationFrame(() => el.scrollIntoView());
+  }
 }
 window.addEventListener("hashchange", ruta);
 function marcar(){ hayCambios = true; $("admEstado").textContent = "Tenés cambios sin guardar"; $("admEstado").className = "adm-estado pend"; $("admGuardar").disabled = false; }
@@ -1458,6 +1612,10 @@ function pintarAdmin(){
       }).join("") || `<p class="adm-ayuda">No hay productos que coincidan.</p>`}`;
   } else if(tab === "portada"){
     pintarPortadaAdmin(c);
+  } else if(tab === "recetas"){
+    pintarRecetasAdmin(c);
+  } else if(tab === "parecidos"){
+    pintarParecidosAdmin(c);
   } else if(tab === "categorias"){
     c.innerHTML = `
       <p class="adm-ayuda">Estas son las categorías que aparecen como filtros en la tienda. Podés renombrarlas, cambiarles el orden, borrarlas o crear nuevas.</p>
@@ -1726,7 +1884,7 @@ $("fotoInput").addEventListener("change", async e => {
     if(r.status === 401){ subiendo = null; sesionVencida(); return; }
     const j = await r.json().catch(() => ({}));
     if(!r.ok) throw {msg: j.error};
-    const p = prodEd(id);
+    const p = id.startsWith("rec:") ? recEd(id.slice(4)) : prodEd(id);
     if(p){ p.foto = j.url; marcar(); }
     toast("Foto subida. Acordate de guardar los cambios");
   }catch(err){
@@ -1932,7 +2090,16 @@ $("admCuerpo").addEventListener("input", e => {
 
 // ===== Panel: portada =====
 let SUBIDA = null;   // {nombre, pct, para}
-const nuevoSlide = (url, tipo) => ({id:"s" + Date.now().toString(36), tipo, url, kicker:"", titulo:"", texto:"", boton:"Elegí tus cortes", accion:"cortes", oscuro:45, activo:true});
+const nuevoSlide = (url, tipo) => ({id:"s" + Date.now().toString(36), tipo, url, kicker:"", titulo:"", texto:"", boton:"Elegí tus cortes", accion:"cortes", prodId:"", dias:[0,1,2,3,4,5,6], oscuro:45, activo:true});
+const resumenDias = d => d.length === 7 ? "todos los días" : d.map(n => ["dom","lun","mar","mié","jue","vie","sáb"][n]).join(", ");
+// Selector de un corte (agrupado por categoría)
+function selectorCorte(campo, valor, extra = ""){
+  const B = BORRADOR, cats = catsDe(B);
+  return `<select class="adm-in" data-sl="${campo}" ${extra}><option value="">Elegí un corte…</option>${Object.entries(cats).map(([k, v]) => {
+    const L = B.productos.filter(p => p.cat === k); if(!L.length) return "";
+    return `<optgroup label="${esc(v)}">${L.map(p => `<option value="${esc(p.id)}" ${p.id === valor ? "selected" : ""}>${esc(p.nombre)}${p.stock ? "" : " (sin stock)"}</option>`).join("")}</optgroup>`;
+  }).join("")}</select>`;
+}
 function pintarPortadaAdmin(c){
   const L = BORRADOR.portada.slides;
   const opFotos = Object.entries(FOTOS).map(([n, f]) => `<option value="products/${f}.webp">${esc(n)}</option>`).join("");
@@ -1947,7 +2114,7 @@ function pintarPortadaAdmin(c){
     ${L.map((sl, n) => `<div class="sl-card ${sl.activo ? "" : "apagada"}" data-slid="${esc(sl.id)}">
       <div class="sl-prev"><div class="hslide on">${htmlSlide(sl, true)}</div></div>
       <div class="sl-top">
-        <b>${n + 1}. Imagen${sl.activo ? "" : " · oculta"}</b>
+        <b>${n + 1}. Imagen${sl.activo ? (sl.dias.length < 7 ? " · " + resumenDias(sl.dias) : "") : " · oculta"}</b>
         <div class="sl-acc">
           <button data-acc="slSube" ${n === 0 ? "disabled" : ""} aria-label="Subir">▲</button>
           <button data-acc="slBaja" ${n === L.length - 1 ? "disabled" : ""} aria-label="Bajar">▼</button>
@@ -1961,9 +2128,13 @@ function pintarPortadaAdmin(c){
         <div><label class="adm-lab">Texto del botón <small>(vacío = sin botón)</small></label><input class="adm-in" data-sl="boton" value="${esc(sl.boton)}"></div>
         <div><label class="adm-lab">El botón lleva a</label><select class="adm-in" data-sl="accion">
           <option value="cortes" ${sl.accion === "cortes" ? "selected" : ""}>Los cortes de la tienda</option>
+          <option value="producto" ${sl.accion === "producto" ? "selected" : ""}>Un corte (lo abre para pedir)</option>
           <option value="whatsapp" ${sl.accion === "whatsapp" ? "selected" : ""}>Un mensaje de WhatsApp</option>
           <option value="ninguno" ${sl.accion === "ninguno" ? "selected" : ""}>Sin botón</option></select></div>
       </div>
+      ${sl.accion === "producto" ? `<label class="adm-lab">¿Qué corte abre el botón?</label>${selectorCorte("prodId", sl.prodId)}` : ""}
+      <label class="adm-lab">Días en que se muestra <small>(por ejemplo, la promo del finde solo viernes y sábado)</small></label>
+      <div class="adm-dias">${["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"].map((d,n)=>`<label class="adm-dia ${sl.dias.includes(n)?'on':''}"><input type="checkbox" data-sl-dia="${n}" ${sl.dias.includes(n)?'checked':''}>${d}</label>`).join("")}</div>
       <label class="adm-lab">Oscurecer la imagen (para que se lea el texto)</label>
       <div class="sl-rango"><input type="range" min="0" max="85" step="5" data-sl="oscuro" value="${sl.oscuro}"><span>${sl.oscuro}%</span></div>
       <div class="adm-nuevo-acc">
@@ -1981,6 +2152,12 @@ function refrescarPrevia(card, sl){
 }
 $("admCuerpo").addEventListener("input", e => {
   const t = e.target;
+  if(t.dataset.slDia !== undefined){
+    const sl = slideDe(t), n = +t.dataset.slDia; if(!sl) return;
+    const nuevos = t.checked ? [...new Set([...sl.dias, n])].sort() : sl.dias.filter(x => x !== n);
+    if(!nuevos.length){ t.checked = true; toast("Tiene que mostrarse al menos un día. Para ocultarla, usá el interruptor"); return; }
+    sl.dias = nuevos; t.closest(".adm-dia").classList.toggle("on", t.checked); marcar(); return;
+  }
   if(t.dataset.slfoto !== undefined){
     if(!t.value) return;
     BORRADOR.portada.slides.push(nuevoSlide(t.value, "imagen")); marcar(); pintarAdmin(); irAlUltimoSlide(); return;
@@ -1989,6 +2166,12 @@ $("admCuerpo").addEventListener("input", e => {
   const sl = slideDe(t); if(!sl) return;
   const k = t.dataset.sl;
   if(k === "activo"){ sl.activo = t.checked; marcar(); pintarAdmin(); return; }
+  if(k === "accion" || k === "prodId"){
+    sl[k] = t.value;
+    if(k === "accion" && t.value === "producto" && /^elegí tus cortes$/i.test(sl.boton.trim())) sl.boton = "Pedir ahora";
+    if(k === "prodId"){ const p = BORRADOR.productos.find(x => x.id === t.value); if(p && !sl.titulo.trim()){ sl.titulo = p.nombre; } }
+    marcar(); const y = scrollY; pintarAdmin(); scrollInstant(y); return;
+  }
   if(k === "oscuro"){ sl.oscuro = +t.value; t.nextElementSibling.textContent = t.value + "%"; }
   else sl[k] = t.value;
   marcar(); refrescarPrevia(t.closest("[data-slid]"), sl);
@@ -2117,6 +2300,104 @@ document.addEventListener("keydown", e => {
 document.querySelectorAll("select").forEach(mejorarSelect);
 new MutationObserver(ms => { for(const m of ms) for(const n of m.addedNodes){ if(n.nodeType !== 1) continue; if(n.matches("select")) mejorarSelect(n); n.querySelectorAll && n.querySelectorAll("select").forEach(mejorarSelect); } })
   .observe(document.body, {childList:true, subtree:true});
+
+// ===== Panel: Recetas y Parecidos =====
+let recAbierta = null;
+const recEd = id => BORRADOR.recetas.find(r => r.id === id);
+const parEd = id => BORRADOR.parecidos.find(x => x.id === id);
+// Cortes vinculados: etiquetas con × y un selector para sumar
+function editorCortes(clave, ids){
+  return `<div class="tags" data-cortes="${esc(clave)}">
+    <div class="tags-lista">${ids.length ? ids.map((id, i) => { const p = BORRADOR.productos.find(x => x.id === id);
+      return `<span class="tag">${esc(p ? p.nombre : "?")}<button type="button" class="tag-x" data-corte-del="${i}" aria-label="Quitar ${esc(p ? p.nombre : "")}">×</button></span>`; }).join("")
+      : `<span class="tags-vacio">Todavía no hay cortes vinculados</span>`}</div>
+    <div class="tags-nuevo">${selectorCorte("", "", 'data-corte-sel aria-label="Corte para agregar"')}<button type="button" class="adm-btn" data-acc="corteAdd">+ Agregar</button></div>
+  </div>`;
+}
+const listaCortes = clave => { const [t, id] = clave.split(":"); return (t === "rec" ? recEd(id) : parEd(id))?.cortes; };
+function pintarRecetasAdmin(c){
+  const L = BORRADOR.recetas;
+  c.innerHTML = `<p class="adm-ayuda">Recetas para tus clientes, con botón para pedir los cortes. La pestaña <b>Recetas</b> aparece en la tienda cuando hay al menos una visible.</p>
+    <div class="adm-barra"><button class="adm-btn" data-acc="recNueva">+ Nueva receta</button></div>
+    ${L.length ? L.map(r => { const ab = recAbierta === r.id, f = r.foto ? (esUrlFoto(r.foto) ? r.foto : `products/${r.foto}.webp`) : "";
+      return `<div class="adm-prod ${r.activo ? "" : "agotado"}" data-rid="${esc(r.id)}">
+        <div class="adm-fila">${f ? `<img src="${f}" alt="">` : `<div class="adm-sinfoto"></div>`}
+          <div class="adm-nom"><b>${esc(r.titulo) || "<i>Sin título</i>"}</b><span>${r.activo ? "Visible" : "Oculta"} · ${r.cortes.length} corte${r.cortes.length === 1 ? "" : "s"}</span></div>
+          <label class="switch" title="${r.activo ? "Visible" : "Oculta"}"><input type="checkbox" data-rec="activo" ${r.activo ? "checked" : ""}><span></span></label>
+          <button class="adm-mas" data-acc="recEditar" aria-label="Editar">${ab ? "▴" : "✎"}</button></div>
+        ${ab ? `<div class="adm-detalle">
+          <label class="adm-lab">Título</label><input class="adm-in" data-rec="titulo" value="${esc(r.titulo)}" placeholder="Ej: Vacío a la parrilla con chimichurri">
+          <label class="adm-lab">Foto</label>
+          <div class="adm-foto-box">${f ? `<img class="prev" src="${f}" alt="">` : `<div class="prev">Sin foto</div>`}
+            <div class="adm-foto-acc"><button class="adm-subir" data-acc="recFoto" ${subiendo === "rec:" + r.id ? "disabled" : ""}>${subiendo === "rec:" + r.id ? "Subiendo…" : f ? "Cambiar foto" : "Subir foto"}</button>
+            <small>Sin foto, se usa la del primer corte vinculado.</small>${f ? `<button class="btn-sec" data-acc="recSinFoto" style="margin-top:6px">Quitar foto</button>` : ""}</div></div>
+          <div class="adm-dos"><div><label class="adm-lab">Tiempo</label><input class="adm-in" data-rec="tiempo" value="${esc(r.tiempo)}" placeholder="Ej: 1 hora"></div>
+            <div><label class="adm-lab">Porciones</label><input class="adm-in" data-rec="porciones" value="${esc(r.porciones)}" placeholder="Ej: 4 personas"></div></div>
+          <label class="adm-lab">Presentación <small>(opcional)</small></label><textarea class="adm-in" rows="2" data-rec="texto" placeholder="Ej: Un clásico para el domingo.">${esc(r.texto)}</textarea>
+          <label class="adm-lab">Ingredientes <small>(uno por renglón)</small></label><textarea class="adm-in" rows="5" data-rec="ingredientes" placeholder="1,5 kg de vacío&#10;Sal gruesa&#10;Chimichurri">${esc(r.ingredientes.join("\n"))}</textarea>
+          <label class="adm-lab">Pasos <small>(uno por renglón; se numeran solos)</small></label><textarea class="adm-in" rows="6" data-rec="pasos" placeholder="Prender el fuego…&#10;Salar el vacío…">${esc(r.pasos.join("\n"))}</textarea>
+          <label class="adm-lab">Cortes de la receta <small>(el cliente los puede pedir con un toque)</small></label>
+          ${editorCortes("rec:" + r.id, r.cortes)}
+          <button class="adm-borrar" data-acc="recBorrar">Eliminar receta</button>
+        </div>` : ""}</div>`; }).join("") : `<p class="adm-ayuda">Todavía no cargaste recetas.</p>`}`;
+}
+function pintarParecidosAdmin(c){
+  const L = BORRADOR.parecidos;
+  c.innerHTML = `<p class="adm-ayuda">Contale a tus clientes qué cortes se usan igual, por si se terminó uno o lo conocen con otro nombre. Ej: <i>“Vacío” → Matambre, Entraña</i>. La pestaña <b>Parecidos</b> aparece en la tienda cuando cargás el primero.</p>
+    <div class="adm-barra"><button class="adm-btn" data-acc="parNuevo">+ Nuevo grupo</button></div>
+    ${L.length ? L.map(x => `<div class="adm-prod par-adm" data-parid="${esc(x.id)}"><div class="adm-detalle" style="border-top:0">
+        <label class="adm-lab">Si buscás… <small>(nombre del corte o cómo lo conocen)</small></label><input class="adm-in" data-par="titulo" value="${esc(x.titulo)}" placeholder="Ej: Vacío">
+        <label class="adm-lab">Explicación <small>(opcional)</small></label><textarea class="adm-in" rows="2" data-par="texto" placeholder="Ej: Si no hay vacío, estos cortes van igual de bien a la parrilla.">${esc(x.texto)}</textarea>
+        <label class="adm-lab">…estos cortes te sirven</label>
+        ${editorCortes("par:" + x.id, x.cortes)}
+        <button class="adm-borrar" data-acc="parBorrar">Eliminar grupo</button>
+      </div></div>`).join("") : `<p class="adm-ayuda">Todavía no cargaste cortes parecidos.</p>`}`;
+}
+$("admCuerpo").addEventListener("input", e => {
+  const t = e.target;
+  if(t.dataset.rec){
+    const r = recEd(t.closest("[data-rid]").dataset.rid); if(!r) return;
+    const k = t.dataset.rec;
+    if(k === "activo"){ r.activo = t.checked; marcar(); pintarAdmin(); return; }
+    r[k] = (k === "ingredientes" || k === "pasos") ? t.value.split("\n") : t.value;
+    if(k === "titulo") t.closest("[data-rid]").querySelector(".adm-nom b").textContent = t.value || "Sin título";
+    marcar(); return;
+  }
+  if(t.dataset.par){ const x = parEd(t.closest("[data-parid]").dataset.parid); if(x){ x[t.dataset.par] = t.value; marcar(); } }
+});
+$("admCuerpo").addEventListener("click", e => {
+  const del = e.target.closest("[data-corte-del]");
+  if(del){ const L = listaCortes(del.closest("[data-cortes]").dataset.cortes); if(L){ L.splice(+del.dataset.corteDel, 1); marcar(); const y = scrollY; pintarAdmin(); scrollInstant(y); } return; }
+  const b = e.target.closest("[data-acc]"); if(!b) return;
+  const acc = b.dataset.acc, rid = b.closest("[data-rid]")?.dataset.rid, pid = b.closest("[data-parid]")?.dataset.parid;
+  const y = scrollY, repintar = () => { pintarAdmin(); scrollInstant(y); };
+  if(acc === "corteAdd"){
+    const ed = b.closest("[data-cortes]"), sel = ed.querySelector("[data-corte-sel]"), L = listaCortes(ed.dataset.cortes);
+    if(!sel.value){ toast("Elegí un corte de la lista"); return; }
+    if(L.includes(sel.value)){ toast("Ese corte ya está"); return; }
+    L.push(sel.value); marcar(); repintar();
+  }
+  else if(acc === "recNueva"){
+    const r = {id:"r" + Date.now().toString(36), titulo:"Nueva receta", texto:"", foto:"", tiempo:"", porciones:"", ingredientes:[], pasos:[], cortes:[], activo:true};
+    BORRADOR.recetas.unshift(r); recAbierta = r.id; marcar(); pintarAdmin();
+    const i = $("admCuerpo").querySelector(`[data-rid="${r.id}"] [data-rec="titulo"]`); if(i){ i.focus(); i.select(); }
+  }
+  else if(acc === "recEditar"){ recAbierta = recAbierta === rid ? null : rid; repintar(); }
+  else if(acc === "recFoto"){ fotoPara = "rec:" + rid; $("fotoInput").value = ""; $("fotoInput").click(); }
+  else if(acc === "recSinFoto"){ const r = recEd(rid); if(r){ r.foto = ""; marcar(); repintar(); } }
+  else if(acc === "recBorrar"){
+    if(b.dataset.seguro !== "1"){ b.dataset.seguro = "1"; b.textContent = "Tocá de nuevo para eliminar"; return; }
+    BORRADOR.recetas = BORRADOR.recetas.filter(r => r.id !== rid); marcar(); repintar(); toast("Receta eliminada");
+  }
+  else if(acc === "parNuevo"){
+    BORRADOR.parecidos.unshift({id:"x" + Date.now().toString(36), titulo:"", texto:"", cortes:[]}); marcar(); pintarAdmin();
+    const i = $("admCuerpo").querySelector(`[data-par="titulo"]`); if(i) i.focus();
+  }
+  else if(acc === "parBorrar"){
+    if(b.dataset.seguro !== "1"){ b.dataset.seguro = "1"; b.textContent = "Tocá de nuevo para eliminar"; return; }
+    BORRADOR.parecidos = BORRADOR.parecidos.filter(x => x.id !== pid); marcar(); repintar(); toast("Grupo eliminado");
+  }
+});
 
 // ===== Ordenar los cortes arrastrando (con el mouse o con el dedo) =====
 let arrastre = null;
