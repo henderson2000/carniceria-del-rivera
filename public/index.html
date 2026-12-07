@@ -198,6 +198,9 @@
   .prod .fila{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .prod .precio{font-weight:700;font-size:1.1rem}
   .prod .precio small{font-weight:500;color:var(--gris);font-size:.8rem}
+  .prod .foto[data-abrir],.prod h3[data-abrir],.mini-prod img[data-pedir]{cursor:pointer}
+  .prod .foto[data-abrir]:focus-visible{outline:3px solid var(--vino);outline-offset:-3px}
+  @media(hover:hover){.prod:not(.agotado) .foto img{transition:transform .35s}.prod:not(.agotado) .foto:hover img{transform:scale(1.04)}}
   .prod .precio-kg{display:block;font-family:inherit;font-size:.72rem;font-weight:500;color:var(--gris);margin-top:2px;letter-spacing:0}
   .m-aviso{font-size:.82rem;color:var(--gris);line-height:1.4;margin:-14px 0 18px}
   .elegir{border:1px solid var(--vino);color:var(--vino);background:transparent;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s}
@@ -1096,14 +1099,22 @@ function pintarGrilla(){
     const boton = !p.stock ? `<button class="elegir" disabled>Sin stock</button>`
       : `<button class="elegir ${g?'en-carrito':''}" data-id="${esc(p.id)}">${g ? "✓ " + (uni ? g + " u." : pesoTxt(g)) : uni ? "Elegir cantidad" : "Elegir peso"}</button>`;
     return `<article class="prod ${p.stock?'':'agotado'}">
-      <div class="foto">${foto}<span class="cat">${esc(CATS[p.cat])}</span>${p.stock?'':'<span class="sello-stock">Sin stock</span>'}</div>
+      <div class="foto" data-abrir="${esc(p.id)}" role="button" tabindex="0" aria-label="Ver ${esc(p.nombre)}">${foto}<span class="cat">${esc(CATS[p.cat])}</span>${p.stock?'':'<span class="sello-stock">Sin stock</span>'}</div>
       <div class="info">
-        <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
+        <h3 data-abrir="${esc(p.id)}">${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
         <div class="fila"><div class="precio">${uni ? `${fmt(precioUnidad(p))} <small>c/u aprox.</small><span class="precio-kg">≈ ${pesoTxt(p.gUnidad)} c/u · ${fmt(p.precio)} / kg</span>` : `${fmt(p.precio)} <small>/ kg</small>`}</div>${boton}</div>
       </div></article>`;
   }).join("");
 }
-$("grilla").addEventListener("click", e => { const b = e.target.closest(".elegir[data-id]"); if(b) abrirModal(b.dataset.id); });
+// Se abre el producto tocando el botón, la foto o el nombre
+function abrirDesdeGrilla(id){ const p = prod(id); if(p && p.stock) abrirModal(id); else if(p) toast(`${p.nombre} está sin stock por ahora`); }
+$("grilla").addEventListener("click", e => {
+  const b = e.target.closest(".elegir[data-id]"); if(b){ abrirModal(b.dataset.id); return; }
+  const f = e.target.closest("[data-abrir]"); if(f) abrirDesdeGrilla(f.dataset.abrir);
+});
+$("grilla").addEventListener("keydown", e => {
+  const f = e.target.closest(".foto[data-abrir]"); if(f && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); abrirDesdeGrilla(f.dataset.abrir); }
+});
 
 // ===== Modal de corte =====
 let mId = null, mGramos = 1000, mCant = 1, mPrep = "";
@@ -1346,7 +1357,7 @@ let vista = "tienda";
 function miniProd(id){
   const p = prod(id); if(!p) return "";
   const url = fotoUrl(p), precio = porUnidad(p) ? `${fmt(precioUnidad(p))} c/u aprox.` : `${fmt(p.precio)} / kg`;
-  return `<div class="mini-prod">${url ? `<img src="${url}" alt="" loading="lazy">` : `<div class="mp-sin"></div>`}
+  return `<div class="mini-prod">${url ? `<img src="${url}" alt="" loading="lazy" ${p.stock ? `data-pedir="${esc(p.id)}"` : ""}>` : `<div class="mp-sin"></div>`}
     <div class="mp-n"><b>${esc(p.nombre)}</b><small>${p.stock ? precio : "Sin stock por ahora"}</small></div>
     <button class="btn" data-pedir="${esc(p.id)}" ${p.stock ? "" : "disabled"}>${p.stock ? "Pedir" : "Sin stock"}</button></div>`;
 }
