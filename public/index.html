@@ -1129,6 +1129,8 @@ function abrirModal(id){
   $("prepBox").style.display = p.preps.length ? "" : "none";
   pintarModal();
   $("velo").classList.add("ver"); bloquearScroll();
+  // Suma una entrada al historial: el gesto/botón "atrás" del celular cierra el corte en vez de salir de la página.
+  if(!modalEnHistorial){ try{ history.pushState({ drModal: true }, ""); modalEnHistorial = true; }catch(e){} }
 }
 function pintarModal(){
   const p = prod(mId); if(!p) return;
@@ -1155,7 +1157,19 @@ function pintarModal(){
 $("pesos").addEventListener("click", e => { const b = e.target.closest(".peso"); if(!b) return; if(b.dataset.u) mCant = +b.dataset.u; else mGramos = +b.dataset.g; pintarModal(); });
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ mPrep = prod(mId).preps[+b.dataset.n]; pintarModal(); } });
 $("slider").addEventListener("input", e => { if(porUnidad(prod(mId))) mCant = +e.target.value; else mGramos = +e.target.value; pintarModal(); });
-function cerrarModal(){ if(!$("velo").classList.contains("ver")) return; $("velo").classList.remove("ver"); desbloquearScroll(); }
+let modalEnHistorial = false;
+function cerrarModal(){
+  if(!$("velo").classList.contains("ver")) return;
+  $("velo").classList.remove("ver"); desbloquearScroll();
+  // Si cerró con la X o tocando afuera, saca también la entrada que había agregado al historial.
+  if(modalEnHistorial){ modalEnHistorial = false; try{ history.back(); }catch(e){} }
+}
+// Atrás del celular (swipe desde el borde o botón): cierra el corte sin salir de la tienda.
+window.addEventListener("popstate", () => {
+  if(!modalEnHistorial) return;
+  modalEnHistorial = false;
+  if($("velo").classList.contains("ver")){ $("velo").classList.remove("ver"); desbloquearScroll(); }
+});
 function confirmar(){
   const p = prod(mId); if(!p || !p.stock){ cerrarModal(); return; }
   const nota = $("mNota").value.trim();
