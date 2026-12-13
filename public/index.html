@@ -1459,11 +1459,16 @@ function pintarPortada(){
   firmaPortada = firma;
   const card = $("heroCard"), cont = $("heroSlides"), dots = $("heroDots");
   clearInterval(slideTimer);
-  card.classList.toggle("con-slides", S.length > 0);
-  if(!S.length){ cont.innerHTML = ""; dots.innerHTML = ""; return; }
-  cont.innerHTML = S.map((sl, n) => `<div class="hslide" data-n="${n}" aria-roledescription="diapositiva" aria-label="${n+1} de ${S.length}">${htmlSlide(sl)}</div>`).join("");
-  dots.innerHTML = S.map((_, n) => `<button data-n="${n}" aria-label="Ver novedad ${n+1}"></button>`).join("");
-  dots.classList.toggle("varios", S.length > 1);
+  // Primera diapositiva fija: siempre la foto del local con el texto de bienvenida. Después van las promos.
+  const base = document.querySelector(".hero-original");
+  const fija = `<img class="hslide-media" src="portada-local.jpg" alt="Mostrador de Carnicería del Rivera" style="object-position:center 40%">` +
+    `<div class="hslide-velo" style="background:linear-gradient(90deg,rgba(18,10,9,.92) 0%,rgba(18,10,9,.6) 55%,rgba(18,10,9,.3) 100%)"></div>` +
+    base.outerHTML.replace("hero-original", "hero-fijo");
+  const items = [fija, ...S.map(sl => htmlSlide(sl))];
+  card.classList.add("con-slides");
+  cont.innerHTML = items.map((h, n) => `<div class="hslide" data-n="${n}" aria-roledescription="diapositiva" aria-label="${n+1} de ${items.length}">${h}</div>`).join("");
+  dots.innerHTML = items.map((_, n) => `<button data-n="${n}" aria-label="Ver diapositiva ${n+1}"></button>`).join("");
+  dots.classList.toggle("varios", items.length > 1);
   slideAct = 0; mostrarSlide(0); programarSlides();
 }
 function mostrarSlide(n){
